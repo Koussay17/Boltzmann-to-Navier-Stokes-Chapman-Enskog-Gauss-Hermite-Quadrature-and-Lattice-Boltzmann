@@ -9,6 +9,8 @@ Deux mesures independantes : onde de cisaillement et tourbillon de Taylor-Green.
 import numpy as np
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import os
+os.makedirs("output", exist_ok=True)  # figures and data are written here
 
 # ------------------------------------------------------------------ D2Q9
 cx = np.array([0, 1, 0,-1, 0, 1,-1,-1, 1])
@@ -194,6 +196,6 @@ if __name__ == "__main__":
                   label=r"$\propto \mathrm{Ma}^2$")
     axs[1].set_xlabel(r"$\mathrm{Ma}=u_0/c_s$"); axs[1].set_ylabel(r"$|\nu-\nu_{th}|/\nu_{th}$")
     axs[1].legend(fontsize=8); axs[1].set_title("erreur de compressibilite",fontsize=9.5)
-    fig.savefig("/home/claude/l_nu.pdf")
-    np.savez("/home/claude/lbm.npz", taus=taus, nu_m=nu_m, nu_t=nu_t, errs=errs)
+    fig.savefig("output/l_nu.pdf")
+    np.savez("output/lbm.npz", taus=taus, nu_m=nu_m, nu_t=nu_t, errs=errs)
     print("\nfigures ecrites.")
